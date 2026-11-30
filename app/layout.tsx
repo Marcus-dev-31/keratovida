@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
+import { ScriptPreferencias } from "@/components/accesibilidad/ScriptPreferencias";
+import { PreferenciasProvider } from "@/hooks/preferencias";
 
 // Tipografía diseñada por el Braille Institute para baja visión.
 // next/font la descarga al compilar y la sirve desde nuestro propio dominio:
@@ -8,6 +10,10 @@ import "./globals.css";
 const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
   display: "swap",
+  // Next no tiene las medidas de esta fuente para ajustar el reemplazo
+  // automáticamente: indicamos fuentes del sistema sin serifas.
+  fallback: ["system-ui", "Arial", "sans-serif"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -22,8 +28,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body className={atkinson.className}>{children}</body>
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <ScriptPreferencias />
+      </head>
+      <body className={atkinson.className}>
+        <PreferenciasProvider>{children}</PreferenciasProvider>
+      </body>
     </html>
   );
 }
