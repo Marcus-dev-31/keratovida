@@ -1,0 +1,21 @@
+.logo {
+  font-weight: 700;
+  font-size: var(--texto-titulo-2);
+  line-height: 1;
+  color: var(--color-texto);
+  white-space: nowrap;
+}
+
+/* Las letras y el ojo en fila, apoyados sobre la misma línea de base */
+.palabra {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* Tamaño del ojo en "em": relativo a la letra, crece con ella */
+.ojo {
+  width: 0.66em;
+  margin-inline: 0.03em;
+  position: relative;
+  top: 0.01em;
+}

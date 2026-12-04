@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <style>
+    .aro { stroke: #14284b; }
+    .blanco { fill: #f7f5f0; }
+    .pupila { fill: #14284b; }
+    .brillo { fill: #f7f5f0; }
+
+    @media (prefers-color-scheme: dark) {
+      .aro { stroke: #e6eaee; }
+      .blanco { fill: #111a22; }
+      .pupila { fill: #111a22; }
+      .brillo { fill: #e6eaee; }
+    }
+  </style>
+  <circle cx="12" cy="12" r="9.5" class="blanco" />
+  <circle cx="12" cy="12" r="9.5" fill="none" stroke-width="4.5" class="aro" />
+  <circle cx="12" cy="12" r="5" fill="#1d9e75" />
+  <circle cx="12" cy="12" r="2.2" class="pupila" />
+  <circle cx="13.6" cy="10.4" r="0.9" class="brillo" />
+</svg>

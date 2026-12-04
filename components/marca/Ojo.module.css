@@ -1,0 +1,17 @@
+.ojo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.iris {
+  fill: var(--color-decorativo);
+}
+
+.brillo {
+  fill: var(--color-ojo-brillo);
+}
+
+.pupila {
+  fill: var(--color-ojo-pupila);
+}

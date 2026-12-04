@@ -7,30 +7,34 @@
 [data-theme="claro"] {
   color-scheme: light;
 
-  --color-fondo: #f7f5f0;             /* Blanco cálido, no blanco puro */
-  --color-texto: #14284b;             /* Navy · 13,4:1 */
-  --color-texto-secundario: #55606e;  /* Gris · 5,9:1 */
-  --color-accion: #0f6e56;            /* Botones y links · 5,7:1 */
-  --color-accion-texto: #ffffff;      /* Texto sobre botones · 6,2:1 */
+  --color-fondo: #f7f5f0; /* Blanco cálido, no blanco puro */
+  --color-texto: #14284b; /* Navy · 13,4:1 */
+  --color-texto-secundario: #55606e; /* Gris · 5,9:1 */
+  --color-accion: #0f6e56; /* Botones y links · 5,7:1 */
+  --color-accion-texto: #ffffff; /* Texto sobre botones · 6,2:1 */
   --color-foco: #0f6e56;
-  --color-aviso-texto: #633806;       /* · 8,7:1 sobre su fondo */
+  --color-aviso-texto: #633806; /* · 8,7:1 sobre su fondo */
   --color-aviso-fondo: #faeeda;
-  --color-decorativo: #1d9e75;        /* Iris e íconos. NUNCA para texto (3,1:1) */
+  --color-decorativo: #1d9e75; /* Iris e íconos. NUNCA para texto (3,1:1) */
+  --color-ojo-pupila: #14284b; /* Siempre oscura */
+  --color-ojo-brillo: #f7f5f0; /* Siempre claro */
 }
 
 /* ---------- Tema oscuro ---------- */
 [data-theme="oscuro"] {
   color-scheme: dark;
 
-  --color-fondo: #111a22;             /* Navy muy oscuro, no negro puro */
-  --color-texto: #e6eaee;             /* Blanco suave · 14,5:1 */
-  --color-texto-secundario: #a9b4bf;  /* · 8,3:1 */
-  --color-accion: #5dcaa5;            /* · 8,8:1 */
-  --color-accion-texto: #0b2e26;      /* · 7,3:1 */
+  --color-fondo: #111a22; /* Navy muy oscuro, no negro puro */
+  --color-texto: #e6eaee; /* Blanco suave · 14,5:1 */
+  --color-texto-secundario: #a9b4bf; /* · 8,3:1 */
+  --color-accion: #5dcaa5; /* · 8,8:1 */
+  --color-accion-texto: #0b2e26; /* · 7,3:1 */
   --color-foco: #5dcaa5;
-  --color-aviso-texto: #fac775;       /* Ámbar claro · 11,3:1 */
-  --color-aviso-fondo: transparent;   /* Pendiente: ver nota abajo */
-  --color-decorativo: #5dcaa5;
+  --color-aviso-texto: #fac775; /* Ámbar claro · 11,3:1 */
+  --color-aviso-fondo: transparent;
+  --color-decorativo: #1d9e75; /* Iris: mismo teal que el tema claro · 5,2:1 */
+  --color-ojo-pupila: #111a22;
+  --color-ojo-brillo: #e6eaee;
 }
 
 /* ---------- Alto contraste (variante oscura, objetivo AAA 7:1) ---------- */
@@ -38,14 +42,16 @@
   color-scheme: dark;
 
   --color-fondo: #000000;
-  --color-texto: #f2f2f2;             /* · 18,8:1 */
-  --color-texto-secundario: #d0d0d0;  /* · 13,6:1 */
-  --color-accion: #ffd60a;            /* Amarillo · 14,9:1 */
+  --color-texto: #f2f2f2; /* · 18,8:1 */
+  --color-texto-secundario: #d0d0d0; /* · 13,6:1 */
+  --color-accion: #ffd60a; /* Amarillo · 14,9:1 */
   --color-accion-texto: #000000;
   --color-foco: #ffd60a;
-  --color-aviso-texto: #f2f2f2;       /* Avisos: borde punteado + ícono, sin fondo */
+  --color-aviso-texto: #f2f2f2; /* Avisos: borde punteado + ícono, sin fondo */
   --color-aviso-fondo: transparent;
   --color-decorativo: #ffd60a;
+  --color-ojo-pupila: #000000;
+  --color-ojo-brillo: #f2f2f2;
 }
 
 /* ---------- Tamaños de texto ---------- */
@@ -69,10 +75,10 @@
 
 :root {
   --texto-secundario: 0.875rem; /* 14 px en Normal: el mínimo del Documento */
-  --texto-base: 1.125rem;       /* 18 px en Normal */
-  --texto-titulo-3: 1.25rem;    /* 20 px */
-  --texto-titulo-2: 1.5rem;     /* 24 px */
-  --texto-titulo-1: 2rem;       /* 32 px */
+  --texto-base: 1.125rem; /* 18 px en Normal */
+  --texto-titulo-3: 1.25rem; /* 20 px */
+  --texto-titulo-2: 1.5rem; /* 24 px */
+  --texto-titulo-1: 2rem; /* 32 px */
 
   --interlineado: 1.5;
   --interlineado-titulos: 1.2;
