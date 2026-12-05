@@ -1,0 +1,95 @@
+/* Celular (base): barra fija abajo de la pantalla */
+.navegacion {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-texto-secundario);
+}
+
+/* Alto contraste: bordes de 2 px, como pide el Documento */
+:global([data-theme="alto-contraste"]) .navegacion {
+  border-top-width: 2px;
+}
+
+/* Lista sin viñetas, cuatro columnas iguales */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada opción: ícono arriba, texto abajo */
+.enlace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  padding: 0.5rem 0.125rem;
+  color: var(--color-texto);
+  font-size: var(--texto-secundario);
+  text-align: center;
+  text-decoration: none;
+}
+
+.icono {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+/* Opción activa: color, ícono relleno (en el TSX) y texto subrayado */
+.enlace[aria-current="page"] {
+  color: var(--color-accion);
+  font-weight: 700;
+}
+
+.enlace[aria-current="page"] .texto {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* Celulares angostos: las etiquetas crecen hasta 17 px como máximo,
+   para que las cuatro palabras entren completas en una línea */
+@media (max-width: 400px) {
+  .enlace {
+    font-size: min(var(--texto-secundario), 17px);
+  }
+}
+
+/* Tablet y escritorio: menú arriba, debajo del encabezado */
+@media (min-width: 48rem) {
+  .navegacion {
+    position: static;
+    border-top: none;
+    border-bottom: 1px solid var(--color-texto-secundario);
+  }
+
+  :global([data-theme="alto-contraste"]) .navegacion {
+    border-bottom-width: 2px;
+  }
+
+  .lista {
+    display: flex;
+    gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+
+  .enlace {
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: var(--texto-base);
+  }
+
+  .icono {
+    width: 1.25em;
+    height: 1.25em;
+  }
+}

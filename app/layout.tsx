@@ -17,7 +17,10 @@ const atkinson = Atkinson_Hyperlegible_Next({
 });
 
 export const metadata: Metadata = {
-  title: "KeratoVida",
+  title: {
+    default: "KeratoVida",
+    template: "%s · KeratoVida",
+  },
   description:
     "Ópticas, especialistas y experiencias de pacientes con queratocono, en español.",
 };

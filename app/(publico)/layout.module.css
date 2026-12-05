@@ -1,0 +1,11 @@
+/* Márgenes de las páginas. Abajo dejo lugar extra para que
+   la barra fija del celular nunca tape el final del contenido. */
+.contenido {
+  padding: 1rem 1rem 5rem;
+}
+
+@media (min-width: 48rem) {
+  .contenido {
+    padding: 1.5rem 2rem;
+  }
+}
