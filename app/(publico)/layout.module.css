@@ -1,11 +1,14 @@
 /* Márgenes de las páginas. Abajo dejo lugar extra para que
    la barra fija del celular nunca tape el final del contenido. */
 .contenido {
-  padding: 1rem 1rem 5rem;
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin-inline: auto;
+  padding: var(--espacio-m) var(--espacio-m) 5rem;
 }
 
 @media (min-width: 48rem) {
   .contenido {
-    padding: 1.5rem 2rem;
+    padding: var(--espacio-l) var(--espacio-xl);
   }
 }

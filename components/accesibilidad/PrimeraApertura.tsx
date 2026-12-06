@@ -5,6 +5,7 @@ import { Logo } from "@/components/marca/Logo";
 import { SelectorTexto } from "./SelectorTexto";
 import { SelectorTema } from "./SelectorTema";
 import estilos from "./PrimeraApertura.module.css";
+import { Boton } from "@/components/ui/Boton";
 
 const CLAVE = "kv-bienvenida-vista";
 
@@ -63,12 +64,10 @@ export function PrimeraApertura() {
         <SelectorTema />
 
         <div className={estilos.acciones}>
-          <button type="button" className={estilos.principal} onClick={cerrar}>
+          <Boton variante="principal" onClick={cerrar}>
             Empezar
-          </button>
-          <button type="button" className={estilos.secundario} onClick={cerrar}>
-            Omitir
-          </button>
+          </Boton>
+          <Boton onClick={cerrar}>Omitir</Boton>
         </div>
       </div>
     </dialog>

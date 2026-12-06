@@ -18,6 +18,12 @@
   --color-decorativo: #1d9e75; /* Iris e íconos. NUNCA para texto (3,1:1) */
   --color-ojo-pupila: #14284b; /* Siempre oscura */
   --color-ojo-brillo: #f7f5f0; /* Siempre claro */
+  --color-accion-suave: #d9ede6; /* Fondo de la "pastilla" activa · ícono encima 5,1:1 */
+  --sombra-suave:
+    0 1px 2px rgb(20 40 75 / 0.08), 0 4px 12px rgb(20 40 75 / 0.08);
+  --sombra-elevada: 0 8px 24px rgb(20 40 75 / 0.16);
+  --sombra-barra:
+    0 -1px 0 rgb(20 40 75 / 0.06), 0 -4px 16px rgb(20 40 75 / 0.08);
 }
 
 /* ---------- Tema oscuro ---------- */
@@ -35,6 +41,11 @@
   --color-decorativo: #1d9e75; /* Iris: mismo teal que el tema claro · 5,2:1 */
   --color-ojo-pupila: #111a22;
   --color-ojo-brillo: #e6eaee;
+  --color-accion-suave: #1b3a33; /* · ícono encima 6,2:1 */
+  --sombra-suave: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.3);
+  --sombra-elevada: 0 8px 24px rgb(0 0 0 / 0.5);
+  --sombra-barra:
+    0 -1px 0 rgb(255 255 255 / 0.08), 0 -4px 16px rgb(0 0 0 / 0.4);
 }
 
 /* ---------- Alto contraste (variante oscura, objetivo AAA 7:1) ---------- */
@@ -52,6 +63,10 @@
   --color-decorativo: #ffd60a;
   --color-ojo-pupila: #000000;
   --color-ojo-brillo: #f2f2f2;
+  --color-accion-suave: transparent; /* Sin fondos tintados: se usa borde */
+  --sombra-suave: none;
+  --sombra-elevada: none;
+  --sombra-barra: none;
 }
 
 /* ---------- Tamaños de texto ---------- */
@@ -82,4 +97,25 @@
 
   --interlineado: 1.5;
   --interlineado-titulos: 1.2;
+}
+
+/* ---------- Espaciado ---------- */
+/* Una sola escala de "aire" para toda la app.
+   En rem: crece con el tamaño de texto elegido. */
+:root {
+  --espacio-xs: 0.25rem; /*  4 px en Normal */
+  --espacio-s: 0.5rem; /*  8 px */
+  --espacio-m: 1rem; /* 16 px */
+  --espacio-l: 1.5rem; /* 24 px */
+  --espacio-xl: 2rem; /* 32 px */
+  --espacio-2xl: 3rem; /* 48 px */
+  --ancho-maximo: 64rem; /* Ancho máximo del contenido en pantallas grandes */
+}
+
+/* ---------- Radios (esquinas redondeadas) ---------- */
+:root {
+  --radio-s: 0.5rem; /* Elementos chicos: muestras, etiquetas */
+  --radio-m: 0.75rem; /* Botones y opciones */
+  --radio-l: 1rem; /* Paneles y tarjetas grandes */
+  --radio-pastilla: 999px; /* Totalmente redondeado en las puntas */
 }

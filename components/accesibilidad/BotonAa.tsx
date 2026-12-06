@@ -2,6 +2,7 @@
 
 import { useId, useRef } from "react";
 import { XIcon } from "@phosphor-icons/react";
+import { Boton } from "@/components/ui/Boton";
 import { SelectorTexto } from "./SelectorTexto";
 import { SelectorTema } from "./SelectorTema";
 import estilos from "./BotonAa.module.css";
@@ -27,15 +28,10 @@ export function BotonAa() {
 
   return (
     <>
-      <button
-        type="button"
-        className={estilos.boton}
-        onClick={abrir}
-        aria-haspopup="dialog"
-      >
+      <Boton compacto onClick={abrir} aria-haspopup="dialog">
         Aa
         <span className="solo-lector">: tamaño de texto y tema</span>
-      </button>
+      </Boton>
 
       <dialog
         ref={dialogo}
@@ -48,10 +44,10 @@ export function BotonAa() {
             <h2 id={idTitulo} className={estilos.titulo}>
               Tamaño y tema
             </h2>
-            <button type="button" className={estilos.cerrar} onClick={cerrar}>
+            <Boton compacto className={estilos.cerrar} onClick={cerrar}>
               <XIcon weight="bold" aria-hidden="true" />
               Cerrar
-            </button>
+            </Boton>
           </div>
           <SelectorTexto />
           <SelectorTema />

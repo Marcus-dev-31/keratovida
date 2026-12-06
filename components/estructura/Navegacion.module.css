@@ -6,12 +6,12 @@
   left: 0;
   z-index: 10;
   background-color: var(--color-fondo);
-  border-top: 1px solid var(--color-texto-secundario);
+  box-shadow: var(--sombra-barra);
 }
 
-/* Alto contraste: bordes de 2 px, como pide el Documento */
+/* Alto contraste: sin sombra, borde de 2 px */
 :global([data-theme="alto-contraste"]) .navegacion {
-  border-top-width: 2px;
+  border-top: 2px solid var(--color-texto-secundario);
 }
 
 /* Lista sin viñetas, cuatro columnas iguales */
@@ -43,6 +43,26 @@
   height: 1.75em;
 }
 
+/* Pastilla detrás del ícono: se rellena en la opción activa */
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espacio-xs) var(--espacio-m);
+  border: 2px solid transparent;
+  border-radius: var(--radio-pastilla);
+  transition: background-color 150ms;
+}
+
+.enlace[aria-current="page"] .pastilla {
+  background-color: var(--color-accion-suave);
+}
+
+/* Alto contraste: la pastilla activa es un borde, no un fondo */
+:global([data-theme="alto-contraste"]) .enlace[aria-current="page"] .pastilla {
+  border-color: var(--color-accion);
+}
+
 /* Opción activa: color, ícono relleno (en el TSX) y texto subrayado */
 .enlace[aria-current="page"] {
   color: var(--color-accion);
@@ -61,31 +81,49 @@
   .enlace {
     font-size: min(var(--texto-secundario), 17px);
   }
+
+  .pastilla {
+    padding-inline: var(--espacio-s);
+  }
 }
 
-/* Tablet y escritorio: menú arriba, debajo del encabezado */
 @media (min-width: 48rem) {
   .navegacion {
     position: static;
-    border-top: none;
+    box-shadow: none;
     border-bottom: 1px solid var(--color-texto-secundario);
   }
 
   :global([data-theme="alto-contraste"]) .navegacion {
+    border-top: none;
     border-bottom-width: 2px;
   }
 
   .lista {
     display: flex;
-    gap: 0.5rem;
-    padding-inline: 1rem;
+    gap: var(--espacio-s);
+    max-width: var(--ancho-maximo);
+    margin-inline: auto;
+    padding-inline: var(--espacio-xl);
   }
 
   .enlace {
     flex-direction: row;
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    gap: var(--espacio-s);
+    padding: var(--espacio-s) var(--espacio-m);
+    border-radius: var(--radio-pastilla);
     font-size: var(--texto-base);
+  }
+
+  /* En escritorio, la pastilla envuelve ícono y texto juntos */
+  .enlace[aria-current="page"] {
+    background-color: var(--color-accion-suave);
+  }
+
+  .pastilla,
+  .enlace[aria-current="page"] .pastilla {
+    padding: 0;
+    background-color: transparent;
   }
 
   .icono {

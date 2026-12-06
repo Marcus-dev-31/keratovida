@@ -27,7 +27,7 @@
   min-height: 44px;
   padding: 0.75rem 1rem;
   border: 2px solid var(--color-texto-secundario);
-  border-radius: 0.75rem;
+  border-radius: var(--radio-m);
   cursor: pointer;
 }
 
@@ -82,7 +82,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--color-texto-secundario);
-  border-radius: 0.5rem;
+  border-radius: var(--radio-s);
   background-color: var(--color-fondo);
   color: var(--color-texto);
   font-weight: 700;

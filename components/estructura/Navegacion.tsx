@@ -43,11 +43,13 @@ export function Navegacion() {
                 className={estilos.enlace}
                 aria-current={activa ? "page" : undefined}
               >
-                <Icono
-                  weight={activa ? "fill" : "bold"}
-                  aria-hidden="true"
-                  className={estilos.icono}
-                />
+                <span className={estilos.pastilla}>
+                  <Icono
+                    weight={activa ? "fill" : "bold"}
+                    aria-hidden="true"
+                    className={estilos.icono}
+                  />
+                </span>
                 <span className={estilos.texto}>{texto}</span>
               </Link>
             </li>

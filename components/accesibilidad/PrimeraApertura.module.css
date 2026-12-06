@@ -24,7 +24,8 @@
     max-height: calc(100dvh - 4rem);
     margin: auto;
     border: 2px solid var(--color-texto-secundario);
-    border-radius: 1rem;
+    border-radius: var(--radio-l);
+    box-shadow: var(--sombra-elevada);
   }
 
   .dialogo::backdrop {
@@ -63,27 +64,4 @@
 
 :global([data-theme="alto-contraste"]) .acciones {
   border-top-width: 2px;
-}
-.principal,
-.secundario {
-  min-height: 48px;
-  padding: 0.75rem 1.25rem;
-  border: 2px solid transparent;
-  border-radius: 0.75rem;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* Botón principal: relleno con el color de acción */
-.principal {
-  background-color: var(--color-accion);
-  color: var(--color-accion-texto);
-}
-
-/* Botón secundario: solo borde */
-.secundario {
-  border-color: var(--color-texto-secundario);
-  background-color: transparent;
-  color: var(--color-texto);
 }

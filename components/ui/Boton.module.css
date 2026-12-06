@@ -1,0 +1,52 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-s);
+  min-height: 44px;
+  padding: var(--espacio-s) var(--espacio-m);
+  border: 2px solid transparent; /* visible en colores forzados */
+  border-radius: var(--radio-m);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+/* Al apretarlo, baja un poquito: confirma el toque */
+.boton:active {
+  transform: translateY(1px);
+}
+
+/* Acción principal: relleno de color */
+.principal {
+  background-color: var(--color-accion);
+  color: var(--color-accion-texto);
+  box-shadow: var(--sombra-suave);
+}
+
+.principal:hover {
+  box-shadow: var(--sombra-elevada);
+}
+
+/* Acción secundaria: solo borde */
+.secundario {
+  border-color: var(--color-texto-secundario);
+  background-color: transparent;
+  color: var(--color-texto);
+}
+
+.secundario:hover {
+  border-color: var(--color-accion);
+}
+
+/* Compacto: para botones chicos como los del encabezado o los paneles.
+   Mantiene el mínimo de 44 px; solo reduce el relleno. */
+.compacto {
+  min-width: 44px;
+  padding: var(--espacio-xs) var(--espacio-s);
+}
