@@ -1,0 +1,75 @@
+/* Botón del encabezado */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-texto-secundario);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: var(--texto-base);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton:hover {
+  border-color: var(--color-accion);
+}
+
+/* El panel */
+.dialogo {
+  width: min(100% - 1rem, 32rem);
+  max-width: 100%;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow-y: auto;
+  border: 2px solid var(--color-texto-secundario);
+  border-radius: 1rem;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Lo que queda detrás del panel se oscurece */
+.dialogo::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo-2);
+}
+
+.cerrar {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-texto-secundario);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  cursor: pointer;
+}

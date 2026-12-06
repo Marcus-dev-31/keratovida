@@ -1,0 +1,98 @@
+/* Sin el recuadro que el navegador le pone a un fieldset */
+.grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.titulo {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-size: var(--texto-titulo-3);
+  font-weight: 700;
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+/* Cada opción es una tarjeta grande que se toca entera */
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-texto-secundario);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+/* Opción elegida: borde de color y nombre en negrita
+   (además del punto del radio, así no depende solo del color) */
+.opcion:has(.radio:checked) {
+  border-color: var(--color-accion);
+}
+
+.opcion:has(.radio:checked) .nombre {
+  font-weight: 700;
+}
+
+/* Foco del teclado: el anillo rodea la tarjeta entera */
+.opcion:has(.radio:focus-visible) {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Último recurso: si el nombre no entra ni bajando de renglón,
+   se parte con guion en lugar de salirse de la tarjeta */
+.nombre {
+  min-width: 0;
+  hyphens: auto;
+}
+
+.radio {
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0;
+  accent-color: var(--color-accion);
+}
+
+.radio:focus-visible {
+  outline: none; /* el anillo ya lo tiene la tarjeta */
+}
+
+/* Columna de ancho fijo para la muestra: así los nombres
+   de las tres opciones arrancan alineados */
+.muestraTexto {
+  flex-shrink: 0;
+  width: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.muestraTema {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-texto-secundario);
+  border-radius: 0.5rem;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-weight: 700;
+}
+
+/* Celulares angostos: menos relleno y huecos más chicos en las tarjetas,
+   para que los nombres entren enteros también en Muy grande */
+@media (max-width: 400px) {
+  .opcion {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+}

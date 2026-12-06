@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
 import { ScriptPreferencias } from "@/components/accesibilidad/ScriptPreferencias";
 import { PreferenciasProvider } from "@/hooks/preferencias";
+import { PrimeraApertura } from "@/components/accesibilidad/PrimeraApertura";
 
 // Tipografía diseñada por el Braille Institute para baja visión.
 // next/font la descarga al compilar y la sirve desde nuestro propio dominio:
@@ -36,7 +37,10 @@ export default function RootLayout({
         <ScriptPreferencias />
       </head>
       <body className={atkinson.className}>
-        <PreferenciasProvider>{children}</PreferenciasProvider>
+        <PreferenciasProvider>
+          {children}
+          <PrimeraApertura />
+        </PreferenciasProvider>
       </body>
     </html>
   );

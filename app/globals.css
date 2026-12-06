@@ -93,3 +93,9 @@ a {
   align-items: center;
   gap: 0.4em;
 }
+
+/* ---------- Ventanas emergentes ---------- */
+/* Con un panel abierto, la página de atrás no se desplaza */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
