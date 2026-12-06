@@ -1,7 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Esquema de KeratoVida
+// Documentación: https://pris.ly/d/prisma-schema
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +8,284 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────
+// Enums: listas cerradas de valores
+// ─────────────────────────────────────────────
+
+enum Rol {
+  usuario
+  moderador
+  admin
+}
+
+enum OjosAfectados {
+  izquierdo
+  derecho
+  ambos
+}
+
+enum Tratamiento {
+  crosslinking
+  anillos
+  trasplante
+  lentes_especiales
+}
+
+enum TipoLugar {
+  optica
+  oftalmologo
+  clinica
+}
+
+enum Especialidad {
+  esclerales
+  hibridas
+  rgp
+  crosslinking
+  anillos
+  trasplante
+}
+
+enum EstadoLugar {
+  pendiente
+  aprobado
+  rechazado
+}
+
+enum ConceptoPrecio {
+  consulta
+  escleral
+  hibrida
+  rgp
+  otro
+}
+
+enum Visibilidad {
+  visible
+  en_revision
+}
+
+enum CategoriaExperiencia {
+  crosslinking
+  anillos
+  trasplante
+  lentes_especiales
+  diagnostico_reciente
+  vida_cotidiana
+}
+
+enum TiempoExperiencia {
+  menos_de_1_mes
+  de_1_a_6_meses
+  de_6_a_12_meses
+  mas_de_1_anio
+}
+
+enum Recomendacion {
+  si
+  no
+  depende
+}
+
+enum EstadoReporte {
+  abierto
+  resuelto
+}
+
+// ─────────────────────────────────────────────
+// Cuenta (Better Auth). En la Fase 4 su CLI suma
+// Session, Account y Verification.
+// ─────────────────────────────────────────────
+
+model User {
+  id            String   @id
+  name          String // Se usa como apodo: "no hace falta tu nombre real"
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  rol           Rol      @default(usuario)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+
+  perfil            Perfil?
+  lugaresPropuestos Lugar[]
+  resenas           Resena[]
+  experiencias      Experiencia[]
+  likes             Like[]
+  reportesHechos    Reporte[]     @relation("ReportesHechos")
+  reportesResueltos Reporte[]     @relation("ReportesResueltos")
+  bloqueosHechos    Bloqueo[]     @relation("BloqueosHechos")
+  bloqueosRecibidos Bloqueo[]     @relation("BloqueosRecibidos")
+
+  @@map("user")
+}
+
+// ─────────────────────────────────────────────
+// Perfil: datos personales. Los de salud son
+// opcionales y privados por defecto.
+// ─────────────────────────────────────────────
+
+model Perfil {
+  id            String         @id @default(cuid())
+  usuarioId     String         @unique
+  usuario       User           @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  pais          String
+  ciudad        String
+  ojosAfectados OjosAfectados?
+  etapa         String? // Valores a definir; pasa a enum cuando se cierren
+  tratamientos  Tratamiento[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+// ─────────────────────────────────────────────
+// Directorio
+// ─────────────────────────────────────────────
+
+model Lugar {
+  id             String         @id @default(cuid())
+  nombre         String
+  pais           String
+  ciudad         String
+  tipo           TipoLugar
+  especialidades Especialidad[]
+  telefono       String?
+  web            String?
+  estado         EstadoLugar    @default(pendiente)
+  creadoPorId    String?
+  creadoPor      User?          @relation(fields: [creadoPorId], references: [id], onDelete: SetNull)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  resenas Resena[]
+
+  @@index([pais, ciudad, estado])
+  @@index([creadoPorId])
+}
+
+model Resena {
+  id             String          @id @default(cuid())
+  lugarId        String
+  lugar          Lugar           @relation(fields: [lugarId], references: [id], onDelete: Cascade)
+  usuarioId      String
+  usuario        User            @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  texto          String
+  calificacion   Int // 1 a 5: regla en la base, se agrega en la migración
+  precioConcepto ConceptoPrecio?
+  precioMonto    Decimal?        @db.Decimal(12, 2)
+  precioMoneda   String?         @db.Char(3) // Código ISO: ARS, USD, MXN...
+  visibilidad    Visibilidad     @default(visible)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  likes    Like[]
+  reportes Reporte[]
+
+  @@index([lugarId, visibilidad])
+  @@index([usuarioId])
+}
+
+// ─────────────────────────────────────────────
+// Experiencias
+// ─────────────────────────────────────────────
+
+model Experiencia {
+  id                   String               @id @default(cuid())
+  usuarioId            String
+  usuario              User                 @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  categoria            CategoriaExperiencia
+  tiempo               TiempoExperiencia
+  descripcion          String
+  recomendacion        Recomendacion
+  recomendacionDetalle String?
+  valoracion           Int // 1 a 5: regla en la base, se agrega en la migración
+  fotoClave            String? // Clave del archivo en el bucket, no una URL
+  pais                 String
+  ciudad               String
+  muestraDatosSalud    Boolean              @default(false)
+  visibilidad          Visibilidad          @default(visible)
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  likes    Like[]
+  reportes Reporte[]
+
+  @@index([categoria, pais, visibilidad, createdAt])
+  @@index([usuarioId])
+}
+
+// ─────────────────────────────────────────────
+// Guía (solo la escribe el administrador)
+// ─────────────────────────────────────────────
+
+model Articulo {
+  id        String                @id @default(cuid())
+  titulo    String
+  slug      String                @unique
+  contenido String
+  categoria CategoriaExperiencia? // Para mostrar experiencias relacionadas
+  etapa     String?
+  destacado Boolean               @default(false)
+  publicado Boolean               @default(false)
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @updatedAt
+}
+
+// ─────────────────────────────────────────────
+// Interacción: likes, reportes y bloqueos.
+// Like y Reporte apuntan a una reseña O a una
+// experiencia: exactamente una (regla en la
+// migración).
+// ─────────────────────────────────────────────
+
+model Like {
+  id            String       @id @default(cuid())
+  usuarioId     String
+  usuario       User         @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  resenaId      String?
+  resena        Resena?      @relation(fields: [resenaId], references: [id], onDelete: Cascade)
+  experienciaId String?
+  experiencia   Experiencia? @relation(fields: [experienciaId], references: [id], onDelete: Cascade)
+  createdAt     DateTime     @default(now())
+
+  @@unique([usuarioId, resenaId])
+  @@unique([usuarioId, experienciaId])
+  @@index([resenaId])
+  @@index([experienciaId])
+}
+
+model Reporte {
+  id            String        @id @default(cuid())
+  reportanteId  String
+  reportante    User          @relation("ReportesHechos", fields: [reportanteId], references: [id], onDelete: Cascade)
+  resenaId      String?
+  resena        Resena?       @relation(fields: [resenaId], references: [id], onDelete: Cascade)
+  experienciaId String?
+  experiencia   Experiencia?  @relation(fields: [experienciaId], references: [id], onDelete: Cascade)
+  motivo        String
+  estado        EstadoReporte @default(abierto)
+  resueltoPorId String?
+  resueltoPor   User?         @relation("ReportesResueltos", fields: [resueltoPorId], references: [id], onDelete: SetNull)
+  resueltoEn    DateTime?
+  createdAt     DateTime      @default(now())
+
+  @@unique([reportanteId, resenaId])
+  @@unique([reportanteId, experienciaId])
+  @@index([estado, createdAt])
+  @@index([resenaId, estado])
+  @@index([experienciaId, estado])
+}
+
+model Bloqueo {
+  id           String   @id @default(cuid())
+  bloqueadorId String
+  bloqueador   User     @relation("BloqueosHechos", fields: [bloqueadorId], references: [id], onDelete: Cascade)
+  bloqueadoId  String
+  bloqueado    User     @relation("BloqueosRecibidos", fields: [bloqueadoId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+
+  @@unique([bloqueadorId, bloqueadoId])
+  @@index([bloqueadoId])
 }
