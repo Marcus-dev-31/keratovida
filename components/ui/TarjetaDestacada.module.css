@@ -1,0 +1,163 @@
+.destacada {
+  /* Medidas del ojo: el SVG y el hueco del texto salen de estos mismos números */
+  --ojo-tam: 170px; /* Tamaño total del dibujo */
+  --ojo-visible-x: 120px; /* Cuánto se ve hacia la izquierda, desde el borde derecho */
+  --ojo-visible-y: 124px; /* Cuánto se ve hacia abajo, desde el borde de arriba */
+  /* Relleno: crece con el texto hasta 24 px y ahí se frena, para dejarle lugar al contenido */
+  --relleno: min(var(--espacio-l), 24px);
+
+  position: relative; /* El ojo se ubica respecto de la tarjeta */
+  overflow: hidden; /* Recorta el ojo en la esquina */
+  container-type: inline-size; /* Para adaptar el ojo y el botón al ancho de la tarjeta */
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  padding: var(--relleno);
+  border: 2px solid var(--color-destacado-borde);
+  border-radius: var(--radio-2xl);
+  background-color: var(--color-destacado-fondo);
+  color: var(--color-destacado-texto);
+  box-shadow: var(--sombra-elevada);
+}
+
+/* ---------- Ojo decorativo ---------- */
+.ojo {
+  position: absolute;
+  top: calc(var(--ojo-visible-y) - var(--ojo-tam));
+  right: calc(var(--ojo-visible-x) - var(--ojo-tam));
+  width: var(--ojo-tam);
+  height: var(--ojo-tam);
+  pointer-events: none;
+}
+
+.aro {
+  fill: var(--color-destacado-ojo-aro);
+}
+.iris {
+  fill: var(--color-destacado-ojo-iris);
+}
+.pupila {
+  fill: var(--color-ojo-pupila);
+}
+.brillo {
+  fill: var(--color-destacado-ojo-brillo);
+}
+
+/* Con colores forzados el sistema no repinta los SVG: se esconde el ojo */
+@media (forced-colors: active) {
+  .ojo {
+    display: none;
+  }
+}
+
+/* ---------- Texto: rodea la zona del ojo ---------- */
+.texto {
+  position: relative; /* Por encima del ojo en el orden de pintado */
+  display: flow-root; /* Encierra al float: la tarjeta no se achica por él */
+}
+
+/* Hueco = lo que se ve del ojo, menos el borde (2 px) y el relleno, más 8 px de aire.
+   shape-outside: el texto no rodea el rectángulo, rodea un círculo
+   en el mismo lugar que el ojo. Así sube apenas el ojo se curva. */
+.reserva {
+  float: right;
+  inline-size: calc(var(--ojo-visible-x) - 2px - var(--relleno) + 8px);
+  block-size: calc(var(--ojo-visible-y) - 2px - var(--relleno) + 8px);
+  shape-outside: circle(
+    calc(var(--ojo-tam) * 0.4706 + 8px) /* Radio del aro (80 de 170) + aire */
+      at calc(var(--ojo-tam) / 2 + 8px)
+      /* Centro del ojo, medido desde la izquierda del hueco */
+      calc(var(--ojo-visible-y) - var(--ojo-tam) / 2 - 2px - var(--relleno))
+      /* …y desde arriba */
+  );
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-bottom: var(--espacio-s);
+  padding: 0.125rem var(--espacio-s);
+  border: 2px solid var(--color-destacado-etiqueta-borde);
+  border-radius: var(--radio-pastilla);
+  background-color: var(--color-destacado-etiqueta-fondo);
+  font-size: var(--texto-secundario);
+  font-weight: 700;
+}
+
+.titulo {
+  margin: 0 0 var(--espacio-s);
+  font-size: var(--texto-titulo-2);
+}
+
+.descripcion {
+  margin: 0;
+}
+
+/* ---------- Botón "Empezá acá" ---------- */
+.boton {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--espacio-s);
+  min-height: 52px;
+  margin-top: var(--espacio-xs);
+  padding: var(--espacio-xs) var(--espacio-l);
+  border: 2px solid transparent; /* Visible en colores forzados */
+  border-radius: var(--radio-pastilla);
+  background-color: var(--color-destacado-boton-fondo);
+  color: var(--color-destacado-boton-texto);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: box-shadow 150ms;
+}
+
+/* La flecha nunca se achica, aunque el texto necesite lugar */
+.boton svg {
+  flex: none;
+}
+
+.boton:hover {
+  box-shadow: var(--sombra-suave);
+}
+
+.boton:active {
+  transform: translateY(1px);
+}
+
+/* El anillo de foco tiene que verse sobre el fondo teal, no solo sobre el fondo de la página */
+.boton:focus-visible {
+  outline-color: var(--color-destacado-boton-fondo);
+}
+
+/* ---------- Tarjeta angosta ---------- */
+
+/* Celulares: botón de ancho completo, texto y flecha centrados */
+@container (max-width: 22rem) {
+  .boton {
+    align-self: stretch;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Texto Grande o Muy grande en celular: el ojo pasa a ser una insignia chica
+   en la esquina. La etiqueta entra al lado y el título usa todo el ancho.
+   Si una palabra igual no entra, se corta con guion. */
+@container (max-width: 13rem) {
+  .ojo,
+  .texto {
+    --ojo-tam: 96px;
+    --ojo-visible-x: 60px;
+    --ojo-visible-y: 60px;
+  }
+
+  .titulo {
+    font-size: var(
+      --texto-titulo-3
+    ); /* Un escalón menos: el título entra sin cortes */
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+    overflow-wrap: break-word;
+  }
+}

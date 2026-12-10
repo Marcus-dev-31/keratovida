@@ -24,6 +24,13 @@
   --color-destacado-fondo: #0f6e56; /* Tarjeta destacada del Inicio */
   --color-destacado-texto: #ffffff; /* · 6,2:1 */
   --color-destacado-borde: transparent;
+  --color-destacado-etiqueta-fondo: #0b5a46; /* Texto blanco encima · 8,3:1 */
+  --color-destacado-etiqueta-borde: transparent;
+  --color-destacado-boton-fondo: #f7f5f0;
+  --color-destacado-boton-texto: #0f6e56; /* · 5,7:1 */
+  --color-destacado-ojo-aro: #0b5a46;
+  --color-destacado-ojo-iris: #1d9e75;
+  --color-destacado-ojo-brillo: #f7f5f0;
   --color-campo-borde: #6b7580; /* Contorno de campos · 4,6:1 (mínimo 3:1) */
   --color-error: #a3241b; /* · 7,2:1 sobre superficie. Siempre con ícono y texto */
   --sombra-suave:
@@ -56,6 +63,13 @@
   --color-destacado-fondo: #1b3a33; /* El mismo verde de la opción activa: no encandila */
   --color-destacado-texto: #e6eaee; /* · 10,2:1 */
   --color-destacado-borde: transparent;
+  --color-destacado-etiqueta-fondo: #24493f; /* Texto encima · 8,1:1 */
+  --color-destacado-etiqueta-borde: transparent;
+  --color-destacado-boton-fondo: #5dcaa5;
+  --color-destacado-boton-texto: #0b2e26; /* · 7,3:1 */
+  --color-destacado-ojo-aro: #24493f;
+  --color-destacado-ojo-iris: #1d9e75;
+  --color-destacado-ojo-brillo: #e6eaee;
   --color-campo-borde: #7d8b99; /* · 4,4:1 sobre superficie */
   --color-error: #ff9d94; /* · 7,7:1 sobre superficie */
   --sombra-suave: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.3);
@@ -87,6 +101,13 @@
   --color-destacado-fondo: #000000;
   --color-destacado-texto: #f2f2f2; /* · 18,8:1 */
   --color-destacado-borde: #ffd60a; /* Borde amarillo para que se distinga */
+  --color-destacado-etiqueta-fondo: #000000;
+  --color-destacado-etiqueta-borde: #f2f2f2;
+  --color-destacado-boton-fondo: #ffd60a;
+  --color-destacado-boton-texto: #000000; /* · 14,9:1 */
+  --color-destacado-ojo-aro: #1f1f1f;
+  --color-destacado-ojo-iris: #ffd60a;
+  --color-destacado-ojo-brillo: #f2f2f2;
   --color-campo-borde: #d0d0d0; /* · 13,6:1 */
   --color-error: #ff9d94; /* · 10,5:1. Cumple AAA */
   --sombra-suave: none;
