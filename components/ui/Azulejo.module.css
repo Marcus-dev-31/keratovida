@@ -1,0 +1,18 @@
+.azulejo {
+  flex: none; /* Dentro de una fila flex, no se aplasta */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.5rem; /* 56 px en Normal; crece con el tamaño de texto */
+  block-size: 3.5rem;
+  border: 2px solid transparent; /* Visible en colores forzados */
+  border-radius: var(--radio-l);
+  background-color: var(--color-accion-suave);
+  color: var(--color-accion); /* El ícono toma este color */
+  font-size: 1.875rem; /* Tamaño del ícono: 30 px en Normal */
+}
+
+/* Alto contraste: sin fondo tintado, el azulejo es un borde amarillo */
+:global([data-theme="alto-contraste"]) .azulejo {
+  border-color: var(--color-accion);
+}
