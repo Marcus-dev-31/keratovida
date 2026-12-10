@@ -1,0 +1,85 @@
+/* El link es la tarjeta entera */
+.tarjeta {
+  display: block;
+  container-type: inline-size; /* Deja que el contenido se acomode según el ancho de la tarjeta */
+  padding: var(--espacio-m);
+  border: 2px solid var(--color-superficie-borde);
+  border-radius: var(--radio-xl);
+  background-color: var(--color-superficie);
+  color: var(--color-texto); /* Pisa el color de link global */
+  text-decoration: none; /* El subrayado va solo en el título, en alto contraste */
+  box-shadow: var(--sombra-tarjeta);
+  transition:
+    box-shadow 150ms,
+    border-color 150ms;
+}
+
+.tarjeta:hover {
+  box-shadow: var(--sombra-elevada);
+}
+
+/* Al tocarla, baja un poquito: confirma el toque (igual que Boton) */
+.tarjeta:active {
+  transform: translateY(1px);
+}
+
+/* Fila: ícono | textos | flecha */
+.contenido {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icono textos flecha";
+  align-items: center;
+  gap: var(--espacio-m);
+}
+
+.icono {
+  grid-area: icono;
+}
+
+.textos {
+  grid-area: textos;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.titulo {
+  font-size: var(--texto-titulo-3);
+  font-weight: 700;
+  line-height: var(--interlineado-titulos);
+  overflow-wrap: anywhere; /* Una palabra larga no rompe la tarjeta */
+}
+
+.descripcion {
+  font-size: var(--texto-secundario);
+  color: var(--color-texto-secundario);
+}
+
+.flecha {
+  grid-area: flecha;
+  font-size: 1.375rem; /* 22 px en Normal */
+  color: var(--color-accion);
+}
+
+/* Tarjeta angosta (320 px con "Muy grande"): el ícono sube arriba
+   y el texto usa todo el ancho, en vez de quedar en una columna finita */
+@container (max-width: 16rem) {
+  .contenido {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icono flecha"
+      "textos textos";
+    gap: var(--espacio-s) var(--espacio-m);
+  }
+}
+
+/* Alto contraste: título subrayado y borde amarillo al pasar el mouse */
+:global([data-theme="alto-contraste"]) .titulo {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.15em;
+}
+
+:global([data-theme="alto-contraste"]) .tarjeta:hover {
+  border-color: var(--color-accion);
+}
