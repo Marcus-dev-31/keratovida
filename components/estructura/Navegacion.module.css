@@ -1,16 +1,35 @@
 /* ---------- Celular (base): barra flotante abajo ---------- */
 .navegacion {
+  /* Separación de los bordes: crece con el texto hasta 8 px y se frena */
+  --separacion: min(var(--espacio-s), 8px);
+  /* Lo que la barra está levantada del borde de abajo (más en iPhone con barra de inicio) */
+  --separacion-abajo: max(var(--separacion), env(safe-area-inset-bottom));
+
   position: fixed;
-  right: min(var(--espacio-s), 8px);
-  left: min(var(--espacio-s), 8px);
-  /* En iPhone con barra de inicio, sube lo necesario para no quedar debajo */
-  bottom: max(var(--espacio-s), env(safe-area-inset-bottom));
+  right: var(--separacion);
+  left: var(--separacion);
+  bottom: var(--separacion-abajo);
   z-index: 10;
   padding: var(--espacio-xs);
   border: 2px solid var(--color-superficie-borde); /* Blanco en alto contraste */
   border-radius: var(--radio-2xl);
   background-color: var(--color-superficie);
   box-shadow: var(--sombra-flotante);
+}
+
+/* Franja detrás de la barra: color de fondo sólido abajo y transparente arriba.
+   El contenido que pasa por debajo se desvanece en vez de verse cortado. */
+.navegacion::before {
+  content: "";
+  position: absolute;
+  z-index: -1; /* Detrás de la barra, pero delante del contenido de la página */
+  /* Se estira hasta los bordes de la pantalla (separación + los 2 px del borde) */
+  right: calc(-1 * var(--separacion) - 2px);
+  left: calc(-1 * var(--separacion) - 2px);
+  bottom: calc(-1 * var(--separacion-abajo) - 2px);
+  top: -1.5rem; /* Empieza un poco por encima de la barra */
+  background: linear-gradient(to top, var(--color-fondo) 55%, transparent);
+  pointer-events: none; /* Nunca bloquea un toque */
 }
 
 /* Lista sin viñetas, cuatro columnas iguales */
@@ -102,6 +121,10 @@
     border-radius: 0;
     background-color: transparent;
     box-shadow: none;
+  }
+
+  .navegacion::before {
+    display: none;
   }
 
   /* La píldora es la lista: ancho justo para sus opciones */
