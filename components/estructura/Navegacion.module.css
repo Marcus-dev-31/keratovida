@@ -175,3 +175,23 @@
     height: 1.25em;
   }
 }
+
+/* ---------- Colores forzados ---------- */
+/* En este modo el navegador reemplaza todos los colores por los del sistema.
+   forced-color-adjust: none le pide que no toque estos dos elementos, y
+   nosotros usamos solo colores del sistema (Canvas), así se respeta
+   igual la paleta que eligió la persona. */
+@media (forced-colors: active) {
+  /* La franja, con el fondo del sistema: el desvanecido sigue funcionando */
+  .navegacion::before {
+    forced-color-adjust: none;
+    background: linear-gradient(to top, Canvas 55%, transparent);
+  }
+
+  /* Solo la opción activa lleva el círculo; las demás lo pintan del color del
+     fondo (invisible) sin cambiar de tamaño */
+  .enlace:not([aria-current="page"]) .pastilla {
+    forced-color-adjust: none;
+    border-color: Canvas;
+  }
+}
