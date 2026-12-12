@@ -28,7 +28,12 @@ export function BotonAa() {
 
   return (
     <>
-      <Boton compacto onClick={abrir} aria-haspopup="dialog">
+      <Boton
+        variante="superficie"
+        compacto
+        onClick={abrir}
+        aria-haspopup="dialog"
+      >
         Aa
         <span className="solo-lector">: tamaño de texto y tema</span>
       </Boton>

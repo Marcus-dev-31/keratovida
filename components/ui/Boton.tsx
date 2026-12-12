@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import estilos from "./Boton.module.css";
 
 type Props = ComponentProps<"button"> & {
-  variante?: "principal" | "secundario";
+  variante?: "principal" | "secundario" | "superficie";
   compacto?: boolean;
 };
 

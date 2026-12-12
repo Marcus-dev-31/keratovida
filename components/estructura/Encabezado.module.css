@@ -1,11 +1,18 @@
+/* El encabezado mide su propio ancho para decidir cómo acomodarse */
 .encabezado {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio-m);
+  container-type: inline-size;
   max-width: var(--ancho-maximo);
   margin-inline: auto;
   padding: var(--espacio-s) var(--espacio-m);
+}
+
+/* Una sola línea: logo a la izquierda, botones a la derecha */
+.fila {
+  display: flex;
+  flex-wrap: wrap; /* Red de seguridad: si algo no entra, baja en vez de salirse */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
 }
 
 /* El logo es un link al Inicio, pero no tiene que verse como link */
@@ -15,6 +22,21 @@
   min-height: 44px;
   color: inherit;
   text-decoration: none;
+}
+
+/* "Aa" y "Entrar", siempre juntos */
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+/* Si no entra en una línea (texto Grande o Muy grande en celular):
+   logo arriba y botones abajo, todo centrado */
+@container (max-width: 17.75rem) {
+  .fila {
+    flex-direction: column;
+  }
 }
 
 @media (min-width: 48rem) {

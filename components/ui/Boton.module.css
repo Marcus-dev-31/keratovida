@@ -12,6 +12,7 @@
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
+  text-decoration: none; /* Para cuando el "botón" es un link (EnlaceBoton) */
   transition:
     border-color 150ms,
     box-shadow 150ms;
@@ -49,4 +50,23 @@
 .compacto {
   min-width: 44px;
   padding: var(--espacio-xs) var(--espacio-s);
+}
+
+/* Superficie: píldora con el fondo de las tarjetas. Para los botones del
+   encabezado ("Aa", "Entrar") y otros que flotan sobre el fondo. */
+.superficie {
+  border-color: var(--color-superficie-borde);
+  border-radius: var(--radio-pastilla);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.superficie:hover {
+  box-shadow: var(--sombra-suave);
+}
+
+/* Alto contraste: borde blanco siempre (sale del token) y amarillo al pasar el mouse */
+:global([data-theme="alto-contraste"]) .superficie:hover {
+  border-color: var(--color-accion);
 }
