@@ -1,23 +1,25 @@
-/* Celular (base): barra fija abajo de la pantalla */
+/* ---------- Celular (base): barra flotante abajo ---------- */
 .navegacion {
   position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  right: min(var(--espacio-s), 8px);
+  left: min(var(--espacio-s), 8px);
+  /* En iPhone con barra de inicio, sube lo necesario para no quedar debajo */
+  bottom: max(var(--espacio-s), env(safe-area-inset-bottom));
   z-index: 10;
-  background-color: var(--color-fondo);
-  box-shadow: var(--sombra-barra);
-}
-
-/* Alto contraste: sin sombra, borde de 2 px */
-:global([data-theme="alto-contraste"]) .navegacion {
-  border-top: 2px solid var(--color-texto-secundario);
+  padding: var(--espacio-xs);
+  border: 2px solid var(--color-superficie-borde); /* Blanco en alto contraste */
+  border-radius: var(--radio-2xl);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-flotante);
 }
 
 /* Lista sin viñetas, cuatro columnas iguales */
 .lista {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(
+    4,
+    1fr
+  ); /* Cada columna mide al menos lo que su palabra */
   margin: 0;
   padding: 0;
   list-style: none;
@@ -32,6 +34,7 @@
   gap: 0.25rem;
   min-height: 44px;
   padding: 0.5rem 0.125rem;
+  border-radius: var(--radio-xl); /* Para que el anillo de foco siga la forma */
   color: var(--color-texto);
   font-size: var(--texto-secundario);
   text-align: center;
@@ -87,30 +90,37 @@
   }
 }
 
+/* ---------- Tablet y escritorio: píldora flotante arriba ---------- */
 @media (min-width: 48rem) {
+  /* La barra deja de estar fija: ocupa su lugar debajo del encabezado */
   .navegacion {
     position: static;
-    box-shadow: none;
-    border-bottom: 1px solid var(--color-texto-secundario);
-  }
-
-  :global([data-theme="alto-contraste"]) .navegacion {
-    border-top: none;
-    border-bottom-width: 2px;
-  }
-
-  .lista {
-    display: flex;
-    gap: var(--espacio-s);
     max-width: var(--ancho-maximo);
     margin-inline: auto;
-    padding-inline: var(--espacio-xl);
+    padding: 0 var(--espacio-xl);
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  /* La píldora es la lista: ancho justo para sus opciones */
+  .lista {
+    display: flex;
+    gap: var(--espacio-xs);
+    width: fit-content;
+    padding: var(--espacio-xs);
+    border: 2px solid var(--color-superficie-borde);
+    border-radius: var(--radio-pastilla);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
   }
 
   .enlace {
     flex-direction: row;
     gap: var(--espacio-s);
     padding: var(--espacio-s) var(--espacio-m);
+    border: 2px solid transparent;
     border-radius: var(--radio-pastilla);
     font-size: var(--texto-base);
   }
@@ -124,6 +134,17 @@
   .enlace[aria-current="page"] .pastilla {
     padding: 0;
     background-color: transparent;
+  }
+
+  /* Alto contraste: el borde amarillo pasa de la pastilla del ícono a la opción entera */
+  :global([data-theme="alto-contraste"]) .enlace[aria-current="page"] {
+    border-color: var(--color-accion);
+  }
+
+  :global([data-theme="alto-contraste"])
+    .enlace[aria-current="page"]
+    .pastilla {
+    border-color: transparent;
   }
 
   .icono {

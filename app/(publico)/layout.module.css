@@ -1,10 +1,11 @@
-/* Márgenes de las páginas. Abajo dejo lugar extra para que
-   la barra fija del celular nunca tape el final del contenido. */
+/* Márgenes de las páginas. Abajo dejo lugar para la barra flotante del
+   celular: en rem, así crece cuando la barra crece con el texto. */
 .contenido {
   width: 100%;
   max-width: var(--ancho-maximo);
   margin-inline: auto;
-  padding: var(--espacio-m) var(--espacio-m) 5rem;
+  padding: var(--espacio-m) var(--espacio-m)
+    calc(7rem + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 48rem) {
