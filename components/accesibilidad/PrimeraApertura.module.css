@@ -1,4 +1,4 @@
-/* Celular: ocupa la pantalla completa */
+/* ---------- Celular (base): pantalla completa ---------- */
 .dialogo {
   width: 100%;
   max-width: 100%;
@@ -8,24 +8,26 @@
   padding: 0;
   overflow-y: auto;
   border: none;
-  background-color: var(--color-fondo);
+  /* Superficie (como la hoja del "Aa"): las opciones, con el fondo de la página,
+     se ven como tarjetas encima */
+  background-color: var(--color-superficie);
   color: var(--color-texto);
 }
 
 .dialogo::backdrop {
-  background-color: var(--color-fondo);
+  background-color: var(--color-superficie);
 }
 
-/* Tablet y escritorio: tarjeta centrada sobre el fondo oscurecido */
+/* ---------- Tablet y escritorio: tarjeta centrada sobre el fondo oscurecido ---------- */
 @media (min-width: 48rem) {
   .dialogo {
     width: min(100% - 4rem, 36rem);
     height: auto;
     max-height: calc(100dvh - 4rem);
     margin: auto;
-    border: 2px solid var(--color-texto-secundario);
-    border-radius: var(--radio-l);
-    box-shadow: var(--sombra-elevada);
+    border: 2px solid var(--color-superficie-borde);
+    border-radius: var(--radio-2xl);
+    box-shadow: var(--sombra-flotante);
   }
 
   .dialogo::backdrop {
@@ -36,12 +38,12 @@
 .contenido {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  padding: 1.5rem 1.25rem 0;
+  gap: var(--espacio-l);
+  padding: var(--espacio-l) var(--espacio-m) 0;
 }
 
 .titulo {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--espacio-s);
   font-size: var(--texto-titulo-2);
 }
 
@@ -50,18 +52,30 @@
   color: var(--color-texto-secundario);
 }
 
-/* Botones siempre visibles al pie, aunque las preguntas se desplacen */
+/* ---------- Botones siempre visibles al pie, aunque las preguntas se desplacen ---------- */
 .acciones {
   position: sticky;
   bottom: 0;
   display: grid;
-  gap: 0.75rem;
-  margin-inline: -1.25rem;
-  padding: 1rem 1.25rem 1.5rem;
-  border-top: 1px solid var(--color-texto-secundario);
-  background-color: var(--color-fondo);
+  gap: var(--espacio-s);
+  margin-inline: calc(
+    -1 * var(--espacio-m)
+  ); /* Ocupa todo el ancho, por encima del relleno */
+  padding: var(--espacio-m) var(--espacio-m)
+    calc(var(--espacio-l) + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--color-superficie-borde); /* Solo se ve en alto contraste */
+  background-color: var(--color-superficie);
 }
 
-:global([data-theme="alto-contraste"]) .acciones {
-  border-top-width: 2px;
+/* Degradado arriba del pie: lo que scrollea por detrás se desvanece
+   en vez de cortarse contra una línea (igual que en la barra flotante) */
+.acciones::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%; /* Justo arriba del pie */
+  left: 0;
+  height: var(--espacio-l);
+  background: linear-gradient(to top, var(--color-superficie), transparent);
+  pointer-events: none;
 }
