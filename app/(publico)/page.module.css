@@ -1,0 +1,56 @@
+.inicio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-l);
+}
+
+/* Saludo: crece con el texto hasta 34 px. Más grande ocupaba media pantalla
+   en "Muy grande" y partía la pregunta en tres renglones.
+   balance: reparte las palabras parejo entre los renglones */
+.saludo {
+  margin: 0;
+  font-size: min(var(--texto-titulo-1), 34px);
+  text-wrap: balance;
+}
+
+/* "Elegí por dónde seguir": título y lista de tarjetas */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-m);
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: var(--texto-titulo-3);
+}
+
+.lista {
+  display: grid;
+  gap: var(--espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada <li> es una grilla: así la tarjeta adentro se estira
+   y las tres quedan del mismo alto cuando están en fila */
+.lista > li {
+  display: grid;
+}
+
+/* Tablet y escritorio: las tres tarjetas en fila */
+@media (min-width: 48rem) {
+  .lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Banda de comunidad: fondo verde suave; en alto contraste, borde blanco */
+.banda {
+  margin: 0;
+  padding: var(--espacio-m);
+  border: 2px solid var(--color-superficie-borde);
+  border-radius: var(--radio-xl);
+  background-color: var(--color-accion-suave);
+}
