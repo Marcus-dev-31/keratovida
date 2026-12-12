@@ -41,11 +41,6 @@
     calc(var(--espacio-m) + env(safe-area-inset-bottom));
 }
 
-.titulo {
-  margin: 0;
-  font-size: var(--texto-titulo-2);
-}
-
 /* ---------- Tablet y escritorio: tarjeta centrada ---------- */
 @media (min-width: 48rem) {
   .dialogo {

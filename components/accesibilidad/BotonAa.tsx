@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useRef } from "react";
 import { Boton } from "@/components/ui/Boton";
 import { SelectorTexto } from "./SelectorTexto";
 import { SelectorTema } from "./SelectorTema";
@@ -8,7 +8,6 @@ import estilos from "./BotonAa.module.css";
 
 export function BotonAa() {
   const dialogo = useRef<HTMLDialogElement>(null);
-  const idTitulo = useId();
 
   function abrir() {
     dialogo.current?.showModal();
@@ -39,14 +38,11 @@ export function BotonAa() {
 
       <dialog
         ref={dialogo}
-        aria-labelledby={idTitulo}
+        aria-label="Tamaño y tema"
         className={estilos.dialogo}
         onClick={cerrarAlTocarAfuera}
       >
         <div className={estilos.panel}>
-          <h2 id={idTitulo} className={estilos.titulo}>
-            Tamaño y tema
-          </h2>
           <SelectorTexto />
           <SelectorTema />
           <Boton variante="principal" anchoCompleto onClick={cerrar}>
