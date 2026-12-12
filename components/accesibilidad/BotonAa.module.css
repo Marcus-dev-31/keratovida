@@ -1,15 +1,30 @@
-/* El panel */
+/* ---------- Celular (base): hoja que sube desde abajo ---------- */
 .dialogo {
-  width: min(100% - 1rem, 32rem);
+  /* El navegador centra el <dialog> con margin: auto.
+     Con margin-top: auto y abajo 0, queda pegado al borde de abajo. */
+  margin: auto 0 0;
+  width: 100%;
   max-width: 100%;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - var(--espacio-xl));
   padding: 0;
   overflow-y: auto;
-  border: 2px solid var(--color-texto-secundario);
-  border-radius: var(--radio-l);
-  box-shadow: var(--sombra-elevada);
-  background-color: var(--color-fondo);
+  border: 2px solid var(--color-superficie-borde);
+  border-bottom: none;
+  border-radius: var(--radio-2xl) var(--radio-2xl) 0 0;
+  background-color: var(--color-superficie);
   color: var(--color-texto);
+  box-shadow: var(--sombra-flotante);
+}
+
+/* Apertura: sube desde abajo, corta. "Reducir movimiento" la anula desde globals.css */
+.dialogo[open] {
+  animation: subir 200ms ease-out;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
 }
 
 /* Lo que queda detrás del panel se oscurece */
@@ -20,16 +35,10 @@
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  padding: 1rem;
-}
-
-.cabecera {
-  display: flex;
-  flex-wrap: wrap-reverse;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: var(--espacio-l);
+  /* Abajo, lugar extra para la barra de inicio del iPhone */
+  padding: var(--espacio-l) var(--espacio-m)
+    calc(var(--espacio-m) + env(safe-area-inset-bottom));
 }
 
 .titulo {
@@ -37,8 +46,27 @@
   font-size: var(--texto-titulo-2);
 }
 
-/* Ubicación del botón "Cerrar": siempre arriba a la derecha */
-.cerrar {
-  flex-shrink: 0;
-  margin-inline-start: auto;
+/* ---------- Tablet y escritorio: tarjeta centrada ---------- */
+@media (min-width: 48rem) {
+  .dialogo {
+    margin: auto;
+    width: min(100% - 2rem, 32rem);
+    border-bottom: 2px solid var(--color-superficie-borde);
+    border-radius: var(--radio-2xl);
+  }
+
+  .dialogo[open] {
+    animation-name: aparecer;
+  }
+
+  .panel {
+    padding: var(--espacio-l);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }

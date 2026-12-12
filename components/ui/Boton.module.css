@@ -70,3 +70,8 @@
 :global([data-theme="alto-contraste"]) .superficie:hover {
   border-color: var(--color-accion);
 }
+
+/* Ancho completo: para el botón final de un panel o formulario ("Listo", "Crear cuenta") */
+.anchoCompleto {
+  width: 100%;
+}

@@ -21,20 +21,25 @@
 
 /* Cada opción es una tarjeta grande que se toca entera */
 .opcion {
+  position: relative; /* Para el radio escondido */
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 44px;
+  min-height: 56px;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--color-texto-secundario);
-  border-radius: var(--radio-m);
+  border: 2px solid var(--color-campo-borde);
+  border-radius: var(--radio-l);
+  background-color: var(--color-fondo);
   cursor: pointer;
 }
 
-/* Opción elegida: borde de color y nombre en negrita
-   (además del punto del radio, así no depende solo del color) */
+/* Opción elegida: borde más grueso, negrita y tilde.
+   Tres señales: ninguna depende solo del color.
+   El "borde grueso" es el borde + una sombra interna de 1 px:
+   así la tarjeta no cambia de tamaño ni empuja a las demás. */
 .opcion:has(.radio:checked) {
   border-color: var(--color-accion);
+  box-shadow: inset 0 0 0 1px var(--color-accion);
 }
 
 .opcion:has(.radio:checked) .nombre {
@@ -54,18 +59,28 @@
   hyphens: auto;
 }
 
+/* El radio sigue existiendo (teclado y lector de pantalla lo usan),
+   pero no se ve: el tilde y el borde muestran cuál está elegido */
 .radio {
-  flex-shrink: 0;
-  width: 1.25em;
-  height: 1.25em;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  accent-color: var(--color-accion);
+  opacity: 0;
 }
 
-.radio:focus-visible {
-  outline: none; /* el anillo ya lo tiene la tarjeta */
+/* Tilde: ocupa su lugar siempre (así nada se mueve), visible solo en la elegida */
+.tilde {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  font-size: 1.25rem;
+  color: var(--color-accion);
+  visibility: hidden;
 }
 
+.opcion:has(.radio:checked) .tilde {
+  visibility: visible;
+}
 /* Columna de ancho fijo para la muestra: así los nombres
    de las tres opciones arrancan alineados */
 .muestraTexto {
@@ -79,8 +94,8 @@
   display: inline-grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: min(2.75rem, 48px);
+  height: min(2.75rem, 48px);
   border: 1px solid var(--color-texto-secundario);
   border-radius: var(--radio-s);
   background-color: var(--color-fondo);

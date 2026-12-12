@@ -99,3 +99,9 @@ a {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* ---------- Ventanas modales ---------- */
+/* Con un panel abierto, la página de atrás no se mueve */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

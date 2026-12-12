@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef } from "react";
-import { XIcon } from "@phosphor-icons/react";
 import { Boton } from "@/components/ui/Boton";
 import { SelectorTexto } from "./SelectorTexto";
 import { SelectorTema } from "./SelectorTema";
@@ -45,17 +44,14 @@ export function BotonAa() {
         onClick={cerrarAlTocarAfuera}
       >
         <div className={estilos.panel}>
-          <div className={estilos.cabecera}>
-            <h2 id={idTitulo} className={estilos.titulo}>
-              Tamaño y tema
-            </h2>
-            <Boton compacto className={estilos.cerrar} onClick={cerrar}>
-              <XIcon weight="bold" aria-hidden="true" />
-              Cerrar
-            </Boton>
-          </div>
+          <h2 id={idTitulo} className={estilos.titulo}>
+            Tamaño y tema
+          </h2>
           <SelectorTexto />
           <SelectorTema />
+          <Boton variante="principal" anchoCompleto onClick={cerrar}>
+            Listo
+          </Boton>
         </div>
       </dialog>
     </>

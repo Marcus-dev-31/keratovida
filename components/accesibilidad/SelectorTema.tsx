@@ -1,5 +1,7 @@
 "use client";
 
+import { CheckIcon } from "@phosphor-icons/react";
+
 import { useId } from "react";
 import { usePreferencias, type Tema } from "@/hooks/preferencias";
 import estilos from "./Selector.module.css";
@@ -37,6 +39,11 @@ export function SelectorTema() {
               Aa
             </span>
             <span className={estilos.nombre}>{nombre}</span>
+            <CheckIcon
+              weight="bold"
+              aria-hidden="true"
+              className={estilos.tilde}
+            />
           </label>
         ))}
       </div>

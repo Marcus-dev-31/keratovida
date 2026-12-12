@@ -1,5 +1,7 @@
 "use client";
 
+import { CheckIcon } from "@phosphor-icons/react";
+
 import { useId } from "react";
 import { usePreferencias, type TamanoTexto } from "@/hooks/preferencias";
 import estilos from "./Selector.module.css";
@@ -29,10 +31,19 @@ export function SelectorTexto() {
               className={estilos.radio}
             />
             {/* Muestra: "Aa" en ese tamaño, relativo al texto de la opción */}
-            <span data-texto={valor} className={estilos.muestraTexto} aria-hidden="true">
+            <span
+              data-texto={valor}
+              className={estilos.muestraTexto}
+              aria-hidden="true"
+            >
               Aa
             </span>
             <span className={estilos.nombre}>{nombre}</span>
+            <CheckIcon
+              weight="bold"
+              aria-hidden="true"
+              className={estilos.tilde}
+            />
           </label>
         ))}
       </div>
