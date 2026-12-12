@@ -17,11 +17,11 @@ type Seccion = {
   Icono: Icon;
 };
 
-// Mismo orden que le di al documento de producto: Inicio, Lugares, Experiencias, Guía.
+// Mismo orden que le di al documento de producto: Inicio, Lugares, Vivencias, Guía.
 const secciones: Seccion[] = [
   { href: "/", texto: "Inicio", Icono: HouseIcon },
   { href: "/directorio", texto: "Lugares", Icono: MapPinIcon },
-  { href: "/experiencias", texto: "Experiencias", Icono: ChatsCircleIcon },
+  { href: "/vivencias", texto: "Vivencias", Icono: ChatsCircleIcon },
   { href: "/guia", texto: "Guía", Icono: BookOpenIcon },
 ];
 

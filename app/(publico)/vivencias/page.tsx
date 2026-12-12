@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Experiencias",
+  title: "Vivencias",
 };
 
-export default function Experiencias() {
+export default function Vivencias() {
   return (
     <main>
-      <h1>Experiencias</h1>
+      <h1>Vivencias</h1>
       <p>Próximamente: cómo lo vivieron otros pacientes.</p>
     </main>
   );

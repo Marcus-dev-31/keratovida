@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · KeratoVida",
   },
   description:
-    "Ópticas, especialistas y experiencias de pacientes con queratocono, en español.",
+    "Ópticas, especialistas y vivencias de pacientes con queratocono, en español.",
 };
 
 export default function RootLayout({
