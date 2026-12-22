@@ -1,0 +1,9 @@
+/* Una columna angosta y centrada: en pantallas grandes, un formulario
+   de lado a lado obliga a recorrer mucho con la vista. */
+.marco {
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 0 var(--espacio-m)
+    calc(var(--espacio-2xl) + env(safe-area-inset-bottom));
+}

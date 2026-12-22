@@ -1,0 +1,42 @@
+/* Mide su propio ancho para decidir cómo acomodarse */
+.encabezado {
+  container-type: inline-size;
+  padding-block: var(--espacio-s);
+}
+
+/* Una sola línea: Volver, logo y Aa */
+.fila {
+  display: grid;
+  grid-template-areas: "volver logo aa";
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+}
+
+.volver {
+  grid-area: volver;
+}
+
+.logo {
+  grid-area: logo;
+}
+
+.aa {
+  grid-area: aa;
+}
+
+/* Si no entra en una línea (texto grande en celular): el logo arriba,
+   centrado, y los dos botones abajo, uno en cada punta */
+@container (max-width: 17.9rem) {
+  .fila {
+    grid-template-areas:
+      "logo logo"
+      "volver aa";
+    grid-template-columns: auto auto;
+  }
+
+  .logo {
+    justify-self: center;
+  }
+}
