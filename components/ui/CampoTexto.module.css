@@ -1,0 +1,85 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.etiqueta {
+  font-weight: 700;
+}
+
+.ayuda {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-texto-secundario);
+}
+
+.entrada {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--espacio-s) var(--espacio-m);
+  border: 2px solid var(--color-campo-borde);
+  border-radius: var(--radio-l);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+/* El error nunca depende solo del color: borde más grueso, ícono y negrita */
+.entrada[aria-invalid="true"] {
+  border: 3px solid var(--color-error);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-s);
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+/* El ícono no se achica y queda a la altura del primer renglón */
+.iconoError {
+  flex: none;
+  margin-top: 0.15em;
+  font-size: 1.25em;
+}
+
+/* ---------- Campo con un botón adentro ---------- */
+/* Mide su propio ancho para decidir dónde va el botón */
+.cajaConAccion {
+  container-type: inline-size;
+  position: relative;
+}
+
+/* Lugar para el botón: el texto nunca queda tapado */
+.cajaConAccion .entrada {
+  padding-right: 8.5rem;
+}
+
+.accion {
+  position: absolute;
+  inset-block: 0;
+  right: 6px;
+  display: flex;
+  align-items: center;
+}
+
+/* Edge agrega su propio ojito en las contraseñas: quedarían dos */
+.entrada::-ms-reveal {
+  display: none;
+}
+
+/* Con texto grande en celular, el botón baja y el campo usa todo el ancho */
+@container (max-width: 17rem) {
+  .cajaConAccion .entrada {
+    padding-right: var(--espacio-m);
+  }
+
+  .accion {
+    position: static;
+    margin-top: var(--espacio-s);
+  }
+}
