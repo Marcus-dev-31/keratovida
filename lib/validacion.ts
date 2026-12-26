@@ -17,7 +17,9 @@ export const esquemaRegistro = z.object({
     .string()
     .trim()
     .toLowerCase()
-    .pipe(z.email("Revisá el email. Tiene que ser como nombre@ejemplo.com.")),
+    .pipe(
+      z.email("Revisá el email: tiene que llevar @ y un final, como “.com”."),
+    ),
   // Sin trim(): los espacios pueden ser parte de la contraseña
   clave: z
     .string()

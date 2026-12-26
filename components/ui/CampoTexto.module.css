@@ -38,6 +38,7 @@
   font-size: 1rem;
   font-weight: 700;
   color: var(--color-error);
+  overflow-wrap: anywhere; /* Un texto largo sin espacios no se sale */
 }
 
 /* El ícono no se achica y queda a la altura del primer renglón */
@@ -82,4 +83,27 @@
     position: static;
     margin-top: var(--espacio-s);
   }
+}
+
+/* ---------- Lista desplegable (CampoSelect) ---------- */
+.cajaSelect {
+  position: relative;
+}
+
+/* Sin la flecha del navegador: cada uno dibuja la suya, chica y gris */
+.cajaSelect .entrada {
+  appearance: none;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+/* La flecha propia deja pasar el toque: abajo está el select */
+.flecha {
+  position: absolute;
+  right: var(--espacio-m);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.25em;
+  color: var(--color-accion);
+  pointer-events: none;
 }

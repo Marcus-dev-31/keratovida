@@ -1,0 +1,34 @@
+.resumen {
+  padding: var(--espacio-m);
+  border: 2px solid var(--color-error);
+  border-radius: var(--radio-xl);
+  background-color: var(--color-superficie);
+}
+
+.titulo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-s);
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.icono {
+  flex: none;
+  margin-top: 0.1em;
+  font-size: 1.25em;
+}
+
+.lista {
+  margin: var(--espacio-s) 0 0;
+  padding-left: 1.5em;
+}
+
+/* Cada link, con altura cómoda para el dedo */
+.lista a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-texto);
+}

@@ -1,0 +1,6 @@
+/* Aire parejo entre campos. Lo comparten los formularios de cuenta. */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-l);
+}
