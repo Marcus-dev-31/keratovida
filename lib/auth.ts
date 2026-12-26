@@ -4,8 +4,11 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { prisma } from "./prisma";
 import { esquemaRegistro } from "./validacion";
+import { after } from "next/server";
+import { enviarEmail } from "./email";
 
 const RUTA_REGISTRO = "/sign-up/email";
+const URL_APP = process.env.BETTER_AUTH_URL;
 
 export const auth = betterAuth({
   // transaction: la cuenta, su contraseña y su sesión se guardan todas o ninguna
@@ -15,6 +18,39 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
+    // Con esto, registrarse con un email ocupado responde igual que con uno
+    // libre. Quien sí tiene cuenta se entera por su propio correo.
+    requireEmailVerification: true,
+    onExistingUserSignUp: async ({ user }) => {
+      await enviarEmail({
+        para: user.email,
+        asunto: "Ya tenés una cuenta en KeratoVida",
+        mensaje:
+          "Alguien intentó crear una cuenta con este email, pero ya tenés una. Si fuiste vos, entrá con tu contraseña de siempre.",
+        boton: { texto: "Entrar", url: `${URL_APP}/entrar` },
+        aclaracion: "Si no fuiste vos, no hace falta que hagas nada.",
+      });
+    },
+  },
+  emailVerification: {
+    sendOnSignUp: true,
+    sendOnSignIn: true, // Si intenta entrar sin verificar, recibe otro link
+    expiresIn: 60 * 60, // 1 hora, en segundos
+    sendVerificationEmail: async ({ user, token }) => {
+      const destino = encodeURIComponent("/entrar?verificado=si");
+      await enviarEmail({
+        para: user.email,
+        asunto: "Verificá tu email para entrar a KeratoVida",
+        mensaje:
+          "Para terminar de crear tu cuenta, confirmá que este email es tuyo.",
+        boton: {
+          texto: "Verificar mi email",
+          url: `${URL_APP}/api/auth/verify-email?token=${token}&callbackURL=${destino}`,
+        },
+        aclaracion:
+          "El link vence en 1 hora. Si no creaste una cuenta en KeratoVida, ignorá este email y no toques el botón.",
+      });
+    },
   },
   // Freno para quien prueba muchas contraseñas o crea cuentas en serie.
   // Cuenta los intentos por dirección de internet, en ventanas de 60 segundos.
@@ -88,6 +124,11 @@ export const auth = betterAuth({
         },
       },
     },
+  },
+  advanced: {
+    // Los emails salen después de responder. Así la pantalla no espera, y lo
+    // que tarda la respuesta no delata si se mandó un correo o no.
+    backgroundTasks: { handler: (tarea) => after(() => tarea) },
   },
   plugins: [nextCookies()], // Tiene que ser el último de la lista
 });

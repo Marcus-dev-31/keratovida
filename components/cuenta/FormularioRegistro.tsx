@@ -87,13 +87,11 @@ export function FormularioRegistro() {
     try {
       const { error } = await authClient.signUp.email(cuenta);
       if (!error) {
-        router.push("/");
-        router.refresh();
+        // Va siempre a la misma página, exista o no el email
+        router.push("/revisar-email");
         return; // "enviando" sigue activo hasta cambiar de página
       }
-      if (error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
-        avisarCampos({ email: ["Ese email ya tiene una cuenta."] });
-      } else if (error.status === 429) {
+      if (error.status === 429) {
         avisarProblema(
           "Hubo muchos intentos. Esperá un minuto y probá de nuevo.",
         );

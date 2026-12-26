@@ -61,10 +61,10 @@ export function FormularioEntrar() {
         return;
       }
       if (error.status === 401) {
-        // El mismo mensaje para los dos casos: no revela si el email existe
+        // El mismo mensaje para todos los casos: no revela si el email existe
         setAviso({
           titulo:
-            "El email o la contraseña no coinciden. Revisalos y probá de nuevo.",
+            "No pudimos entrar. Revisá el email y la contraseña. Si todavía no verificaste tu cuenta, buscá en tu correo: te mandamos un link nuevo.",
         });
       } else if (error.status === 429) {
         setAviso({

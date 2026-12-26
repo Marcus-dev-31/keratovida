@@ -1,0 +1,21 @@
+.verificado {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-s);
+  padding: var(--espacio-m);
+  border: 2px solid var(--color-accion);
+  border-radius: var(--radio-xl);
+  background-color: var(--color-superficie);
+  font-weight: 700;
+}
+
+.icono {
+  flex: none;
+  margin-top: 0.1em;
+  font-size: 1.25em;
+  color: var(--color-accion);
+}
+
+.fallo {
+  margin-bottom: var(--espacio-l);
+}
