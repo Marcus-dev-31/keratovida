@@ -2,10 +2,10 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
-import { prisma } from "./prisma";
-import { esquemaRegistro } from "./validacion";
 import { after } from "next/server";
 import { enviarEmail } from "./email";
+import { prisma } from "./prisma";
+import { esquemaRegistro } from "./validacion";
 
 const RUTA_REGISTRO = "/sign-up/email";
 const URL_APP = process.env.BETTER_AUTH_URL;
@@ -29,6 +29,28 @@ export const auth = betterAuth({
           "Alguien intentó crear una cuenta con este email, pero ya tenés una. Si fuiste vos, entrá con tu contraseña de siempre.",
         boton: { texto: "Entrar", url: `${URL_APP}/entrar` },
         aclaracion: "Si no fuiste vos, no hace falta que hagas nada.",
+      });
+    },
+    resetPasswordTokenExpiresIn: 30 * 60, // 30 minutos, en segundos
+    revokeSessionsOnPasswordReset: true, // Si alguien más estaba adentro, sale
+    sendResetPassword: async ({ user, token }) => {
+      await enviarEmail({
+        para: user.email,
+        asunto: "Cambiá tu contraseña de KeratoVida",
+        mensaje: "Pediste una contraseña nueva. Tocá el botón para elegirla.",
+        boton: {
+          texto: "Elegir contraseña nueva",
+          url: `${URL_APP}/nueva-clave?token=${token}`,
+        },
+        aclaracion:
+          "El link vence en 30 minutos y sirve una sola vez. Si no lo pediste vos, ignorá este email: tu contraseña no cambia.",
+      });
+    },
+    // Abrir ese link ya demuestra que el email es suyo: queda verificado
+    onPasswordReset: async ({ user }) => {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { emailVerified: true },
       });
     },
   },
@@ -59,6 +81,8 @@ export const auth = betterAuth({
     customRules: {
       "/sign-in/email": { window: 60, max: 10 },
       "/sign-up/email": { window: 60, max: 5 },
+      "/request-password-reset": { window: 60, max: 3 },
+      "/reset-password": { window: 60, max: 10 },
     },
   },
   user: {

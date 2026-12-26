@@ -10,21 +10,25 @@ export const metadata: Metadata = {
 };
 
 export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
-  // El link del email trae hasta acá. Si falló, Better Auth agrega "error".
-  const { verificado, error } = await searchParams;
+  // Los links de los emails traen hasta acá. Si uno falló, Better Auth
+  // agrega "error".
+  const { verificado, error, clave } = await searchParams;
+  const listo = clave
+    ? "Tu contraseña quedó cambiada. Ya podés entrar."
+    : verificado && !error && "Tu email quedó verificado. Ya podés entrar.";
 
   return (
     <main>
       <h1>Hola de nuevo</h1>
       <p>Entrá para reseñar, publicar y guardar tus cosas.</p>
-      {verificado && !error && (
+      {listo && (
         <p role="status" className={estilos.verificado}>
           <CheckCircleIcon
             weight="bold"
             aria-hidden="true"
             className={estilos.icono}
           />
-          Tu email quedó verificado. Ya podés entrar.
+          {listo}
         </p>
       )}
       {verificado && error && (
@@ -33,6 +37,9 @@ export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
         </div>
       )}
       <FormularioEntrar />
+      <p>
+        <Link href="/recuperar">¿Olvidaste tu contraseña?</Link>
+      </p>
       <p>
         ¿Todavía no tenés cuenta? <Link href="/registro">Crear una cuenta</Link>
       </p>

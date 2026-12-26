@@ -42,3 +42,7 @@ export const esquemaEntrar = z.object({
   email: esquemaRegistro.shape.email,
   clave: z.string().min(1, "Escribí tu contraseña."),
 });
+
+// Recuperar la contraseña: primero el email, después la clave nueva
+export const esquemaRecuperar = esquemaRegistro.pick({ email: true });
+export const esquemaClaveNueva = esquemaRegistro.pick({ clave: true });
