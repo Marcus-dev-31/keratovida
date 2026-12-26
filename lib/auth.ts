@@ -16,6 +16,15 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  // Freno para quien prueba muchas contraseñas o crea cuentas en serie.
+  // Cuenta los intentos por dirección de internet, en ventanas de 60 segundos.
+  rateLimit: {
+    enabled: true,
+    customRules: {
+      "/sign-in/email": { window: 60, max: 10 },
+      "/sign-up/email": { window: 60, max: 5 },
+    },
+  },
   user: {
     additionalFields: {
       rol: {

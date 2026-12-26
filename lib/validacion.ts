@@ -35,3 +35,10 @@ export const esquemaRegistro = z.object({
 
 // El tipo sale de las reglas: si cambia una, cambia el otro
 export type DatosRegistro = z.infer<typeof esquemaRegistro>;
+
+// Para entrar no pedimos un mínimo de caracteres: solo que esté escrita.
+// Si la contraseña es correcta o no, lo decide el servidor.
+export const esquemaEntrar = z.object({
+  email: esquemaRegistro.shape.email,
+  clave: z.string().min(1, "Escribí tu contraseña."),
+});
